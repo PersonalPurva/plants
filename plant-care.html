@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌿 Purva's Plant Care Guide</title>
+<style>
+  :root{
+    --bg:#f4f7f2; --card:#ffffff; --ink:#22301f; --muted:#5c6b57;
+    --green:#3e7c4f; --green-soft:#e3efe4; --accent:#2f5d3a;
+    --warn-bg:#fdf3e3; --warn-ink:#8a5a13;
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#141a12; --card:#1d251a; --ink:#e6ede2; --muted:#a8b5a1;
+      --green:#7fc48f; --green-soft:#25321f; --accent:#9ad3a6;
+      --warn-bg:#3a2f14; --warn-ink:#e8c374; }
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6;}
+  header{background:linear-gradient(135deg,var(--accent),var(--green)); color:#fff; padding:48px 20px 40px; text-align:center;}
+  header h1{font-size:2rem; margin-bottom:8px;}
+  header p{opacity:.9; max-width:640px; margin:0 auto;}
+  nav{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; padding:16px; position:sticky; top:0; background:var(--bg); z-index:5; border-bottom:1px solid var(--green-soft);}
+  nav a{text-decoration:none; background:var(--green-soft); color:var(--accent); padding:8px 14px; border-radius:999px; font-size:.9rem; font-weight:600; transition:transform .15s;}
+  nav a:hover{transform:translateY(-2px); background:var(--green); color:#fff;}
+  main{max-width:900px; margin:0 auto; padding:24px 16px 64px;}
+  section.plant{background:var(--card); border-radius:var(--radius); padding:28px; margin-top:28px; box-shadow:0 2px 12px rgba(0,0,0,.06); scroll-margin-top:80px;}
+  .plant h2{color:var(--green); font-size:1.5rem; display:flex; align-items:center; gap:10px;}
+  .latin{font-style:italic; color:var(--muted); font-size:.95rem; margin-bottom:16px;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-top:14px;}
+  .need{background:var(--green-soft); border-radius:12px; padding:14px 16px;}
+  .need h3{font-size:.8rem; text-transform:uppercase; letter-spacing:.08em; color:var(--accent); margin-bottom:6px;}
+  .need p{font-size:.95rem;}
+  .grow{margin-top:16px; background:var(--warn-bg); color:var(--warn-ink); border-radius:12px; padding:14px 16px;}
+  .grow h3{font-size:.8rem; text-transform:uppercase; letter-spacing:.08em; margin-bottom:6px;}
+  .grow ul{margin-left:18px;}
+  .rescue{margin-top:16px; background:#fdecea; color:#7a2e2e; border-radius:12px; padding:16px 18px; border:1px solid #f3c4c0;}
+  .rescue h3{font-size:.85rem; text-transform:uppercase; letter-spacing:.08em; margin-bottom:6px;}
+  .rescue ol{margin:8px 0 8px 20px;}
+  .rescue li{margin-bottom:6px; font-size:.95rem;}
+  .rescue-note{font-size:.9rem; opacity:.9;}
+  @media (prefers-color-scheme: dark){ .rescue{background:#3c2220; color:#f2b8b2; border-color:#5a3330;} }
+  .toxic{display:inline-block; margin-top:14px; font-size:.8rem; padding:4px 10px; border-radius:999px; background:#f8dede; color:#8c2b2b; font-weight:600;}
+  .safe{display:inline-block; margin-top:14px; font-size:.8rem; padding:4px 10px; border-radius:999px; background:var(--green-soft); color:var(--accent); font-weight:600;}
+  @media (prefers-color-scheme: dark){ .toxic{background:#4a2323; color:#f0a8a8;} }
+  .cheat{margin-top:40px; background:var(--card); border-radius:var(--radius); padding:28px; box-shadow:0 2px 12px rgba(0,0,0,.06); overflow-x:auto;}
+  .cheat h2{color:var(--green); margin-bottom:14px;}
+  table{width:100%; border-collapse:collapse; font-size:.9rem; min-width:640px;}
+  th,td{padding:10px 12px; text-align:left; border-bottom:1px solid var(--green-soft);}
+  th{color:var(--accent); text-transform:uppercase; font-size:.75rem; letter-spacing:.06em;}
+  footer{text-align:center; color:var(--muted); font-size:.85rem; padding:24px;}
+  .water-all{background:var(--green); color:#fff; border:none; border-radius:999px; padding:10px 20px; font-size:.95rem; font-weight:600; cursor:pointer; margin-bottom:16px;}
+  .water-all:hover{background:var(--accent);}
+  .track-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px;}
+  .track-card{border:1px solid var(--green-soft); border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:6px;}
+  .track-card h3{font-size:1rem;}
+  .track-card .meta{font-size:.85rem; color:var(--muted);}
+  .track-card .status{font-weight:700; font-size:.9rem;}
+  .status.ok{color:var(--green);}
+  .status.soon{color:#b07d10;}
+  .status.due{color:#c0392b;}
+  .track-card button{align-self:flex-start; margin-top:4px; background:var(--green-soft); color:var(--accent); border:none; border-radius:999px; padding:6px 14px; font-weight:600; cursor:pointer;}
+  .track-card button:hover{background:var(--green); color:#fff;}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌿 Purva's Plant Care Guide</h1>
+  <p>Everything each of your 6 plants needs — light, water, soil, food — plus tips to make them grow faster.</p>
+</header>
+
+<nav>
+  <a href="#snake">🐍 Snake Plant</a>
+  <a href="#rose">🌹 Button Rose</a>
+  <a href="#dracaena">🌴 Dracaena Reflexa</a>
+  <a href="#tradescantia">💜 Tradescantia</a>
+  <a href="#jade">🍀 Jade Plant</a>
+  <a href="#bamboo">🎋 Lucky Bamboo</a>
+  <a href="#tracker">💧 Tracker</a>
+</nav>
+
+<main>
+
+<section class="plant" id="snake">
+  <h2>🐍 Snake Plant</h2>
+  <p class="latin">Dracaena trifasciata (formerly Sansevieria) — nearly indestructible</p>
+  <div class="grid">
+    <div class="need"><h3>☀️ Light</h3><p>Tolerates low light, but grows fastest in bright, <b>indirect</b> light. A few hours of gentle morning sun is fine; harsh afternoon sun can scorch leaves.</p></div>
+    <div class="need"><h3>💧 Water</h3><p>Only when the soil is <b>completely dry</b> — every 2–3 weeks in summer, once a month in winter. Overwatering is the #1 killer (root rot).</p></div>
+    <div class="need"><h3>🪴 Soil & Pot</h3><p>Fast-draining cactus/succulent mix. Pot <b>must</b> have a drainage hole. It likes being slightly root-bound.</p></div>
+    <div class="need"><h3>🌡️ Temperature</h3><p>18–32 °C is happy. Keep above 10 °C. Normal room humidity is fine.</p></div>
+    <div class="need"><h3>🌱 Fertilizer</h3><p>Diluted balanced liquid fertilizer (half strength) once a month in the growing season (spring–summer). None in winter.</p></div>
+    <div class="need"><h3>⚠️ Watch for</h3><p>Mushy, yellow leaves at the base = too much water. Wrinkled, curling leaves = too dry (rare).</p></div>
+  </div>
+  <div class="grow"><h3>🚀 Grow it faster</h3><ul>
+    <li>Move it to brighter indirect light — low light means very slow growth.</li>
+    <li>Keep it warm (above 21 °C) and feed monthly in summer.</li>
+    <li>Repot only when roots crack or bulge the pot; new pups appear from the soil.</li>
+  </ul></div>
+  <span class="toxic">⚠️ Mildly toxic to pets if chewed</span>
+</section>
+
+<section class="plant" id="rose">
+  <h2>🌹 Button Rose Plant</h2>
+  <p class="latin">Rosa chinensis (miniature rose) — the highest-maintenance of your six</p>
+  <div class="grid">
+    <div class="need"><h3>☀️ Light</h3><p>Needs <b>direct sun, 5–6 hours daily</b>. This is non-negotiable for blooms — a sunny balcony or window ledge is ideal.</p></div>
+    <div class="need"><h3>💧 Water</h3><p>Water when the top 2–3 cm of soil feels dry — roughly daily in hot weather, less in winter. Water the <b>soil, not the leaves</b> (wet leaves invite fungus).</p></div>
+    <div class="need"><h3>🪴 Soil & Pot</h3><p>Rich, well-draining soil: garden soil + compost + a little sand/cocopeat. Slightly acidic (pH 6–6.5) is ideal.</p></div>
+    <div class="need"><h3>🌡️ Temperature</h3><p>15–28 °C is best. Blooms best in cooler months in India (Oct–Mar); may sulk in peak summer heat.</p></div>
+    <div class="need"><h3>🌱 Fertilizer</h3><p>Heavy feeder! Compost/vermicompost monthly, plus banana peel water or a bloom fertilizer (higher potassium) every 2 weeks during flowering.</p></div>
+    <div class="need"><h3>⚠️ Watch for</h3><p>Black spots on leaves = fungal (improve airflow, spray neem oil). Aphids on buds = spray soapy water or neem. Yellow leaves = usually overwatering.</p></div>
+  </div>
+  <div class="grow"><h3>🚀 Grow it faster & get more flowers</h3><ul>
+    <li><b>Deadhead</b>: snip off dead flowers just above a 5-leaflet leaf — this triggers new blooms.</li>
+    <li>Prune lightly every few months to keep it bushy; hard prune once a year (around October in India).</li>
+    <li>Neem oil spray every 2 weeks as prevention — miniature roses attract pests.</li>
+    <li>Morning sun + good airflow = fewer diseases, more flowers.</li>
+  </ul></div>
+  <span class="safe">✅ Non-toxic (watch the thorns!)</span>
+
+  <div class="rescue">
+    <h3>🚑 Rose Rescue — recovery plan after neglect</h3>
+    <p class="rescue-note">Use this if the rose was left dry and/or out of sunlight for a while.</p>
+    <ol>
+      <li><b>Check it's alive:</b> scratch a stem lightly — <b>green underneath = alive</b>, brown/dry = that stem is gone. Yellow/crispy leaves will drop; that's normal.</li>
+      <li><b>Don't over-correct with water:</b> water deeply once (until it drains out the bottom), then back to normal — only when the top 2–3 cm is dry. Flooding a stressed plant rots the roots.</li>
+      <li><b>Reintroduce sun gradually:</b> after a week in shade, give <b>morning sun only for 3–4 days</b>, then move back to the full 5–6 hour direct-sun spot. Sudden full sun scorches the leaves.</li>
+      <li><b>Trim dead stems and leaves</b> — cut just above an outward-facing bud/leaf so it stops wasting energy on them.</li>
+      <li><b>No fertilizer for 2 weeks.</b> Feeding stressed roots burns them. Resume (compost / banana-peel water) once new red-tinted baby leaves appear.</li>
+      <li><b>One neem oil spray</b> as insurance — stressed roses attract aphids fast.</li>
+    </ol>
+    <p class="rescue-note"><b>What recovery looks like:</b> new reddish shoots in 7–14 days; blooms return 4–6 weeks after that — flowers are the last thing it restarts. Water mistakes are recoverable; long-term shade is what kills the blooms.</p>
+  </div>
+</section>
+
+<section class="plant" id="dracaena">
+  <h2>🌴 Dracaena Reflexa</h2>
+  <p class="latin">Dracaena reflexa (Song of India) — elegant and easy-going</p>
+  <div class="grid">
+    <div class="need"><h3>☀️ Light</h3><p>Bright, <b>indirect</b> light for best growth and variegation. Tolerates medium light but grows slowly. Direct sun bleaches/burns the leaves.</p></div>
+    <div class="need"><h3>💧 Water</h3><p>When the top half of the soil is dry — about every 1–2 weeks. It prefers to be slightly under-watered than soggy.</p></div>
+    <div class="need"><h3>🪴 Soil & Pot</h3><p>Standard potting mix with some perlite for drainage. Drainage hole required.</p></div>
+    <div class="need"><h3>🌡️ Temperature</h3><p>18–27 °C. Keep away from cold drafts and AC vents. Enjoys a little extra humidity — occasional misting helps.</p></div>
+    <div class="need"><h3>🌱 Fertilizer</h3><p>Half-strength balanced liquid fertilizer once a month, spring through summer only.</p></div>
+    <div class="need"><h3>⚠️ Watch for</h3><p><b>Brown leaf tips</b> = usually fluoride/chlorine in tap water — use water left out overnight, filtered, or rainwater. Yellow lower leaves = overwatering.</p></div>
+  </div>
+  <div class="grow"><h3>🚀 Grow it faster</h3><ul>
+    <li>Sensitive to tap water — switching to overnight-rested or filtered water makes a visible difference.</li>
+    <li>Wipe dust off the leaves monthly so they can photosynthesize properly.</li>
+    <li>Brighter indirect light = noticeably faster, more colorful growth.</li>
+  </ul></div>
+  <span class="toxic">⚠️ Toxic to cats and dogs</span>
+</section>
+
+<section class="plant" id="tradescantia">
+  <h2>💜 Tradescantia Pallida</h2>
+  <p class="latin">Tradescantia pallida (Purple Heart) — your fastest grower</p>
+  <div class="grid">
+    <div class="need"><h3>☀️ Light</h3><p><b>Lots of light!</b> Bright light with some direct sun gives the deepest purple color. In low light it turns greenish and leggy.</p></div>
+    <div class="need"><h3>💧 Water</h3><p>When the top 2–3 cm of soil dries out — about weekly. Semi-succulent stems store water, so it forgives missed waterings.</p></div>
+    <div class="need"><h3>🪴 Soil & Pot</h3><p>Any well-draining potting mix. Not fussy at all.</p></div>
+    <div class="need"><h3>🌡️ Temperature</h3><p>16–32 °C — thrives in Indian conditions. Protect from frost.</p></div>
+    <div class="need"><h3>🌱 Fertilizer</h3><p>Diluted liquid fertilizer monthly in the growing season. Easy to overfeed — less is more.</p></div>
+    <div class="need"><h3>⚠️ Watch for</h3><p>Pale/green leaves = not enough sun. Long gaps between leaves (leggy) = same. Mushy stems = overwatering.</p></div>
+  </div>
+  <div class="grow"><h3>🚀 Grow it faster (it's already fast!)</h3><ul>
+    <li><b>Pinch the growing tips</b> regularly — every pinch makes the plant branch and get bushier.</li>
+    <li>Free plants: cuttings root in plain water in about a week. Stick 3–4 rooted cuttings back in the same pot for a fuller look.</li>
+    <li>More sun = more purple. This is the easiest lever.</li>
+  </ul></div>
+  <span class="toxic">⚠️ Sap can irritate skin — wash hands after pruning</span>
+</section>
+
+<section class="plant" id="jade">
+  <h2>🍀 Jade Plant</h2>
+  <p class="latin">Crassula ovata — a slow, long-lived succulent</p>
+  <div class="grid">
+    <div class="need"><h3>☀️ Light</h3><p>Needs <b>4+ hours of bright light daily</b>, some direct sun is great. A sunny windowsill is perfect. Insufficient light = stretched, weak stems.</p></div>
+    <div class="need"><h3>💧 Water</h3><p>It's a succulent: water deeply, then let the soil dry out <b>fully</b> — every 2–3 weeks. In winter, barely at all. Wrinkled leaves = thirsty; soft yellow leaves = drowning.</p></div>
+    <div class="need"><h3>🪴 Soil & Pot</h3><p>Gritty cactus/succulent mix (add sand or perlite). A terracotta pot is ideal because it dries faster.</p></div>
+    <div class="need"><h3>🌡️ Temperature</h3><p>18–24 °C ideal; tolerates more. Keep above 10 °C. Loves dry air — never mist it.</p></div>
+    <div class="need"><h3>🌱 Fertilizer</h3><p>Diluted succulent fertilizer once every 1–2 months in spring/summer only.</p></div>
+    <div class="need"><h3>⚠️ Watch for</h3><p>Dropping leaves + soft stems = root rot from overwatering. White cottony spots = mealybugs (dab with cotton swab + diluted alcohol or neem).</p></div>
+  </div>
+  <div class="grow"><h3>🚀 Grow it faster</h3><ul>
+    <li>Jade is naturally slow — <b>maximum sunlight</b> is the single biggest accelerator.</li>
+    <li>Pinch stem tips to force branching and a thicker, tree-like shape.</li>
+    <li>Don't over-pot: a slightly snug pot with fast-draining soil grows better than a big soggy one.</li>
+  </ul></div>
+  <span class="toxic">⚠️ Toxic to pets if eaten</span>
+</section>
+
+<section class="plant" id="bamboo">
+  <h2>🎋 Lucky Bamboo</h2>
+  <p class="latin">Dracaena sanderiana — not actually bamboo! It's a dracaena</p>
+  <div class="grid">
+    <div class="need"><h3>☀️ Light</h3><p>Bright, <b>indirect</b> light. Direct sun scorches it fast. Tolerates low light but grows very slowly there.</p></div>
+    <div class="need"><h3>💧 Water</h3><p>If grown in water: keep roots covered, <b>change the water every 7–10 days</b>. Crucial: it hates chlorine/fluoride — use filtered water or tap water left out overnight. If in soil: keep lightly moist, never soggy.</p></div>
+    <div class="need"><h3>🪴 Container</h3><p>In water: pebbles/marbles to hold stalks upright, roots always submerged. In soil: well-draining mix — soil-grown plants actually live longer.</p></div>
+    <div class="need"><h3>🌡️ Temperature</h3><p>18–32 °C. No cold drafts, no AC blast, not against a hot window.</p></div>
+    <div class="need"><h3>🌱 Fertilizer</h3><p>Very light feeder: a single drop of very diluted liquid fertilizer every 1–2 months. Overfeeding yellows it quickly.</p></div>
+    <div class="need"><h3>⚠️ Watch for</h3><p><b>Yellow stalk</b> = usually too much sun or fertilizer — a fully yellow stalk won't recover, cut healthy tops and re-root them. Slimy/smelly water = change it immediately and rinse pebbles.</p></div>
+  </div>
+  <div class="grow"><h3>🚀 Grow it faster</h3><ul>
+    <li>Switch to filtered/rested water — chlorinated tap water is its biggest enemy.</li>
+    <li>Rotate the container weekly so all sides get light and it grows straight.</li>
+    <li>For long-term growth, consider moving it to soil — it grows bigger and stronger there.</li>
+  </ul></div>
+  <span class="toxic">⚠️ Toxic to cats and dogs</span>
+</section>
+
+<div class="cheat" id="tracker">
+  <h2>💧 Watering Tracker</h2>
+  <p style="color:var(--muted); font-size:.9rem; margin-bottom:14px;">Tap <b>Watered!</b> when you water a plant — it calculates the next due date and remembers it in this browser. Reminder intervals are a guide: always check the soil with your finger first, especially in hot or rainy weather.</p>
+  <button class="water-all" id="waterAll">💧 I watered all of them today</button>
+  <div class="track-grid" id="trackGrid"></div>
+</div>
+
+<div class="cheat">
+  <h2>📋 Quick Cheat Sheet</h2>
+  <table>
+    <thead><tr><th>Plant</th><th>Light</th><th>Water</th><th>Feed</th><th>Biggest mistake to avoid</th></tr></thead>
+    <tbody>
+      <tr><td>🐍 Snake Plant</td><td>Bright indirect</td><td>Every 2–3 weeks, when fully dry</td><td>Monthly (summer)</td><td>Overwatering</td></tr>
+      <tr><td>🌹 Button Rose</td><td>5–6 hrs direct sun</td><td>~Daily in heat, soil only</td><td>Every 2 weeks</td><td>Not enough sun</td></tr>
+      <tr><td>🌴 Dracaena Reflexa</td><td>Bright indirect</td><td>Every 1–2 weeks</td><td>Monthly (summer)</td><td>Fluoridated tap water</td></tr>
+      <tr><td>💜 Tradescantia</td><td>Bright + some sun</td><td>Weekly</td><td>Monthly</td><td>Too little light (goes green)</td></tr>
+      <tr><td>🍀 Jade Plant</td><td>4+ hrs bright/direct</td><td>Every 2–3 weeks, fully dry</td><td>Every 1–2 months</td><td>Overwatering</td></tr>
+      <tr><td>🎋 Lucky Bamboo</td><td>Bright indirect</td><td>Change water weekly</td><td>Rarely, very diluted</td><td>Chlorinated water / direct sun</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<footer>Water less, light more — that fixes 80% of houseplant problems. 🌱</footer>
+</main>
+
+<script>
+const PLANTS = [
+  {id:"snake",       name:"🐍 Snake Plant",      days:18, note:"water only when soil is fully dry"},
+  {id:"rose",        name:"🌹 Button Rose",      days:2,  note:"check daily in hot weather"},
+  {id:"dracaena",    name:"🌴 Dracaena Reflexa", days:10, note:"top half of soil should be dry"},
+  {id:"tradescantia",name:"💜 Tradescantia",     days:7,  note:"top 2–3 cm dry"},
+  {id:"jade",        name:"🍀 Jade Plant",       days:18, note:"soil must be bone dry first"},
+  {id:"bamboo",      name:"🎋 Lucky Bamboo",     days:8,  note:"change the water, rinse pebbles"}
+];
+const KEY = "plantWaterLog";
+const load = () => JSON.parse(localStorage.getItem(KEY) || "{}");
+const save = d => localStorage.setItem(KEY, JSON.stringify(d));
+const DAY = 86400000;
+
+function fmt(ts){
+  return new Date(ts).toLocaleDateString(undefined,{weekday:"short", day:"numeric", month:"short"});
+}
+function render(){
+  const log = load(), grid = document.getElementById("trackGrid");
+  const today = new Date(); today.setHours(0,0,0,0);
+  grid.innerHTML = "";
+  PLANTS.forEach(p => {
+    const last = log[p.id];
+    let statusHTML, meta;
+    if(!last){
+      statusHTML = '<span class="status soon">No record yet — tap Watered! after you water it</span>';
+      meta = "Every ~" + p.days + " days · " + p.note;
+    } else {
+      const due = last + p.days * DAY;
+      const diff = Math.round((due - today.getTime()) / DAY);
+      let cls = "ok", txt;
+      if(diff < 0){ cls = "due"; txt = "⚠️ Overdue by " + (-diff) + " day" + (diff === -1 ? "" : "s") + " — check the soil now"; }
+      else if(diff === 0){ cls = "due"; txt = "💧 Due today"; }
+      else if(diff === 1){ cls = "soon"; txt = "Due tomorrow"; }
+      else { txt = "Next: " + fmt(due) + " (in " + diff + " days)"; }
+      statusHTML = '<span class="status ' + cls + '">' + txt + '</span>';
+      meta = "Last watered: " + fmt(last) + " · every ~" + p.days + " days · " + p.note;
+    }
+    const card = document.createElement("div");
+    card.className = "track-card";
+    card.innerHTML = "<h3>" + p.name + "</h3><span class='meta'>" + meta + "</span>" + statusHTML;
+    const btn = document.createElement("button");
+    btn.textContent = "💧 Watered!";
+    btn.onclick = () => { const l = load(); l[p.id] = today.getTime(); save(l); render(); };
+    card.appendChild(btn);
+    grid.appendChild(card);
+  });
+}
+document.getElementById("waterAll").onclick = () => {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const l = load();
+  PLANTS.forEach(p => l[p.id] = today.getTime());
+  save(l); render();
+};
+render();
+</script>
+</body>
+</html>
